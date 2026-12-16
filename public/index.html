@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things to carry – South edition</title>
+<meta name="description" content="Shared packing checklist for the South road trip.">
+<meta name="theme-color" content="#1d5c3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c3b'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14231a,#e8f0ea);--mute:light-dark(#5c6e63,#9db0a4);--leaf:light-dark(#1d5c3b,#173f2a);--leaf2:light-dark(#2b7a50,#2b6a46);--gold:#ffb703;--line:light-dark(#e3ebe5,#203328);--card:light-dark(#f4f8f5,#15221a);--red:light-dark(#c0392b,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--leaf);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+header svg.art{position:absolute;right:-10px;bottom:0;width:260px;height:auto;opacity:.9;pointer-events:none}
+h1{font:800 clamp(32px,7vw,46px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;position:relative}
+.sub{font:600 18px/1.2 "Baloo 2",sans-serif;color:var(--gold);margin:2px 0 18px;position:relative}
+.prog{position:relative;max-width:420px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.prog b{font:800 28px/1 "Baloo 2",sans-serif}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+.meta{position:relative;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:13px}
+.meta .sync{opacity:.85}
+.me{border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;height:34px;padding:0 12px;font-size:14px;font-weight:600}
+
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em) auto;gap:8px;margin:18px 0 10px}
+.add input,.edit input,.modal input{height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.add input:focus,.edit input:focus,.modal input:focus{border-color:var(--leaf2);outline:none}
+.btn{height:46px;border:0;border-radius:12px;padding:0 18px;background:var(--leaf2);color:#fff;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+@media(max-width:480px){.add{grid-template-columns:minmax(0,1fr) auto}.add #who{grid-column:1/-1;grid-row:2}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+h2{font:800 20px/1.2 "Baloo 2",sans-serif;margin:16px 0 6px;display:flex;gap:8px;align-items:baseline}
+h2 small{font:500 14px Figtree,sans-serif;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line);min-height:56px}
+.tick{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.tick span{width:26px;height:26px;border-radius:8px;border:2px solid var(--leaf2);display:grid;place-items:center;transition:background .15s}
+.done .tick span{background:var(--leaf2)}
+.tick svg{width:16px;height:16px;opacity:0}
+.done .tick svg{opacity:1}
+.body{flex:1;border:0;background:none;text-align:left;padding:6px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:44px}
+.name{font-weight:500}
+.done .name{text-decoration:line-through;color:var(--mute)}
+.who{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:light-dark(#fff3cf,#3a2f0c);color:light-dark(#7a5400,#ffd166)}
+.who.none{background:var(--card);color:var(--mute);font-weight:500}
+.icon{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:12px}
+.pen{color:var(--leaf2)}
+.trash{color:var(--red)}
+.mini{flex:none;height:36px;border:1.5px solid var(--leaf2);color:var(--leaf2);background:none;border-radius:99px;padding:0 12px;font-size:14px;font-weight:600}
+.mini[aria-expanded=true]{background:var(--leaf2);color:#fff}
+.edit{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8em);gap:6px;padding:4px 0}
+.edit .acts{grid-column:1/-1;display:flex;gap:6px}
+.edit .btn{height:40px;padding:0 14px}
+.ghost{height:40px;border:1.5px solid var(--line);border-radius:12px;background:none;padding:0 14px;font-weight:500}
+.del{margin-left:auto;color:var(--red);border-color:transparent}
+.pick{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0 10px 54px}
+.pick .plab{flex-basis:100%;font-size:13px;color:var(--mute)}
+.pick input{height:36px;flex:1 1 8em;border:1.5px solid var(--line);border-radius:99px;padding:0 12px;background:var(--bg);font-size:16px}
+.btn.sm{height:36px;border-radius:99px;padding:0 14px;font-size:14px}
+@media(max-width:480px){.pick{padding-left:4px}}
+.empty{color:var(--mute);padding:14px 4px}
+.hint{color:var(--mute);font-size:13px;margin:22px 0 40px}
+
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;max-width:calc(100% - 24px);z-index:9}
+.toast.show{transform:translate(-50%,0)}
+.toast button{border:0;background:var(--gold);color:#14231a;border-radius:10px;height:36px;padding:0 14px;font-weight:600}
+.toast button[hidden]{display:none}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border-radius:20px;padding:20px;width:100%;max-width:460px}
+.sheet h3{font:800 22px/1.2 "Baloo 2",sans-serif;margin:0 0 4px}
+.sheet p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.sheet .opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sheet form{display:flex;gap:6px}
+.sheet form input{flex:1}
+@media(min-width:600px){.modal{align-items:center}}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="art" viewBox="0 0 260 130" aria-hidden="true">
+    <path d="M60 130 L120 62 L140 62 L230 130 Z" fill="#14462c"/>
+    <path d="M128 66 L127 78 M126 86 L124 100 M122 110 L119 128" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#2f8a59"><path d="M200 128 C202 100 206 80 214 62" stroke="#5a3b22" stroke-width="5" fill="none"/>
+      <path d="M214 62 C196 52 182 56 172 66 C188 60 200 62 214 62Z"/><path d="M214 62 C222 44 238 40 252 46 C236 46 224 52 214 62Z"/>
+      <path d="M214 62 C230 58 246 64 254 76 C240 68 226 64 214 62Z"/><path d="M214 62 C206 46 192 38 178 40 C194 44 206 52 214 62Z"/></g>
+    <g fill="#2f8a59"><path d="M40 128 C40 108 36 92 30 80" stroke="#5a3b22" stroke-width="4" fill="none"/>
+      <path d="M30 80 C18 70 6 72 0 80 C12 76 22 77 30 80Z"/><path d="M30 80 C36 66 50 62 60 68 C48 68 38 72 30 80Z"/><path d="M30 80 C42 80 52 88 56 98 C46 90 38 84 30 80Z"/></g>
+    <circle cx="150" cy="30" r="14" fill="#ffb703" opacity=".9"/>
+  </svg>
+  <div class="wrap">
+    <h1>Things to carry</h1>
+    <p class="sub">South edition</p>
+    <div class="prog">
+      <div class="row"><span><b id="pDone">0</b> of <span id="pTotal">0</span> packed</span><span id="pPct"></span></div>
+      <div class="bar"><i id="pBar"></i></div>
+    </div>
+    <div class="meta">
+      <button class="me" id="meBtn" type="button">Who are you?</button>
+      <span class="sync" id="sync">Loading…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="add" id="addForm" autocomplete="off">
+    <input id="what" placeholder="Add an item…" aria-label="Item" maxlength="80">
+    <input id="who" placeholder="Who's bringing?" aria-label="Who's bringing" list="people" maxlength="40">
+    <button class="btn" id="addBtn" type="submit">Add</button>
+  </form>
+  <datalist id="people"></datalist>
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+
+  <section><h2>To pack <small id="cTodo"></small></h2><ul id="todo"></ul></section>
+  <section><h2>Packed <small id="cDone"></small></h2><ul id="doneL"></ul></section>
+  <p class="hint">Tap the box to mark packed. Everyone items are ticked separately by each person, so your tick only counts for you. Items with a name are shared: one tick shows for the whole group. Use Assign to give an Everyone item to someone, and the pencil to rename, reassign or delete anything.</p>
+</main>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="undo" type="button" hidden>Undo</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h3 id="mTitle">Who are you?</h3>
+    <p>Pick your name so your ticks on Everyone items are saved just for you.</p>
+    <div class="opts" id="mOpts"></div>
+    <form id="mForm"><input id="mName" placeholder="Or type your name" aria-label="Your name" maxlength="40"><button class="btn" type="submit">Save</button></form>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const API = '/api';
+const POLL_MS = 4000;
+const tickSvg = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const penSvg = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.5l3 3L7 16H4v-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const trashSvg = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let items = [], myTicks = new Set(), filter = 'all', editing = null, assigning = null;
+let loaded = false, lastDeleted = null, toastT = null, pendingTick = null, busy = 0;
+let me = '';
+try { me = localStorage.getItem('packlist-me') || ''; } catch (e) {}
+
+const shared = it => !!String(it.who || '').trim();
+const isDone = it => shared(it) ? !!it.done : myTicks.has(it.id);
+const splitNames = s => String(s || '').split(/,|&| and /i).map(x => x.trim()).filter(Boolean);
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+function people() {
+  const s = new Map();
+  for (const it of items) for (const p of splitNames(it.who)) { const k = p.toLowerCase(); if (!s.has(k)) s.set(k, p); }
+  return [...s.values()].sort((a, b) => a.localeCompare(b));
+}
+function matches(it) {
+  if (filter === 'all') return true;
+  if (filter === 'everyone') return !shared(it);
+  return splitNames(it.who).map(x => x.toLowerCase()).includes(filter.toLowerCase());
+}
+
+function chip(val, label) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = label;
+  b.setAttribute('aria-pressed', filter === val);
+  b.onclick = () => { filter = val; render(); };
+  return b;
+}
+function renderChips() {
+  const c = $('chips'); c.replaceChildren();
+  c.append(chip('all', 'All'), chip('everyone', 'Everyone'));
+  for (const p of people()) c.append(chip(p, p));
+  $('people').replaceChildren(...people().map(p => { const o = document.createElement('option'); o.value = p; return o; }));
+}
+
+function row(it) {
+  const li = document.createElement('li');
+  li.dataset.id = it.id;
+  if (isDone(it)) li.className = 'done';
+
+  if (editing === it.id) {
+    const f = document.createElement('form'); f.className = 'edit';
+    const n = document.createElement('input'); n.value = it.name || ''; n.setAttribute('aria-label', 'Item'); n.maxLength = 80;
+    const w = document.createElement('input'); w.value = it.who || ''; w.placeholder = 'Who? (blank = Everyone)'; w.setAttribute('aria-label', 'Who is bringing'); w.setAttribute('list', 'people'); w.maxLength = 40;
+    const a = document.createElement('div'); a.className = 'acts';
+    const s = document.createElement('button'); s.className = 'btn'; s.type = 'submit'; s.textContent = 'Save';
+    const x = document.createElement('button'); x.className = 'ghost'; x.type = 'button'; x.textContent = 'Cancel';
+    const d = document.createElement('button'); d.className = 'ghost del'; d.type = 'button'; d.textContent = 'Delete';
+    a.append(s, x, d); f.append(n, w, a); li.append(f);
+    f.onsubmit = e => { e.preventDefault(); const name = n.value.trim(); if (!name) { n.focus(); return; } closeEdit(); update(it.id, { name, who: w.value.trim() }); };
+    x.onclick = closeEdit;
+    d.onclick = () => { closeEdit(); remove(it); };
+    f.onkeydown = e => { if (e.key === 'Escape') closeEdit(); };
+    setTimeout(() => n.focus(), 0);
+    return li;
+  }
+
+  const t = document.createElement('button');
+  t.type = 'button'; t.className = 'tick';
+  t.setAttribute('aria-label', (isDone(it) ? 'Unmark ' : 'Mark packed: ') + (it.name || '') + (shared(it) ? '' : ' (only for you)'));
+  t.innerHTML = '<span>' + tickSvg + '</span>';
+  t.onclick = () => toggle(it);
+
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'body'; b.setAttribute('aria-label', 'Edit ' + (it.name || ''));
+  const nm = document.createElement('span'); nm.className = 'name'; nm.textContent = it.name || '';
+  const wh = document.createElement('span'); wh.className = 'who' + (shared(it) ? '' : ' none'); wh.textContent = shared(it) ? it.who : 'Everyone';
+  b.append(nm, wh);
+  b.onclick = () => { assigning = null; editing = it.id; render(); };
+  li.append(t, b);
+
+  if (!shared(it)) {
+    const as = document.createElement('button');
+    as.type = 'button'; as.className = 'mini'; as.textContent = 'Assign';
+    as.setAttribute('aria-expanded', assigning === it.id);
+    as.onclick = () => { editing = null; assigning = assigning === it.id ? null : it.id; render(); };
+    li.append(as);
+  }
+  const ed = document.createElement('button');
+  ed.type = 'button'; ed.className = 'icon pen'; ed.setAttribute('aria-label', 'Edit ' + (it.name || ''));
+  ed.innerHTML = penSvg;
+  ed.onclick = () => { assigning = null; editing = it.id; render(); };
+  li.append(ed);
+  if (!shared(it)) {
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'icon trash'; del.setAttribute('aria-label', 'Delete ' + (it.name || ''));
+    del.innerHTML = trashSvg;
+    del.onclick = () => { assigning = null; remove(it); };
+    li.append(del);
+  }
+
+  if (assigning === it.id) {
+    const p = document.createElement('form'); p.className = 'pick';
+    const lab = document.createElement('span'); lab.className = 'plab'; lab.textContent = 'Who’s bringing it?'; p.append(lab);
+    for (const name of people()) {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = name;
+      c.onclick = () => { assigning = null; update(it.id, { who: name }); };
+      p.append(c);
+    }
+    const inp = document.createElement('input'); inp.placeholder = 'Someone else…'; inp.setAttribute('aria-label', 'Other name'); inp.maxLength = 40;
+    const ok = document.createElement('button'); ok.type = 'submit'; ok.className = 'btn sm'; ok.textContent = 'Assign';
+    p.append(inp, ok);
+    p.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } assigning = null; update(it.id, { who: v }); };
+    p.onkeydown = e => { if (e.key === 'Escape') { assigning = null; render(); } };
+    li.append(p);
+  }
+  return li;
+}
+
+function closeEdit() { editing = null; render(); }
+
+function render() {
+  const total = items.length, done = items.filter(isDone).length;
+  $('pDone').textContent = done;
+  $('pTotal').textContent = total;
+  $('pPct').textContent = total ? Math.round(done / total * 100) + '%' : '';
+  $('pBar').style.width = (total ? done / total * 100 : 0) + '%';
+  $('meBtn').textContent = me ? 'Packing as ' + me + ' · change' : 'Who are you?';
+  renderChips();
+
+  let keep = editing ? document.querySelector('li[data-id="' + editing + '"]') : null;
+  if (keep && !keep.querySelector('.edit')) keep = null;
+  let keepPick = assigning ? document.querySelector('li[data-id="' + assigning + '"] .pick input') : null;
+  const pickVal = keepPick ? keepPick.value : '';
+  const pickFocused = keepPick && document.activeElement === keepPick;
+
+  const vis = items.filter(matches), todo = vis.filter(i => !isDone(i)), dn = vis.filter(isDone);
+  const fill = (ul, list, emptyText) => {
+    ul.replaceChildren(...list.map(it => (keep && it.id === editing) ? keep : row(it)));
+    if (!list.length) { const e = document.createElement('li'); e.className = 'empty'; e.textContent = loaded ? emptyText : 'Loading…'; ul.append(e); }
+  };
+  fill($('todo'), todo, filter === 'everyone' ? 'Nothing left here.' : 'Nothing left to pack here.');
+  fill($('doneL'), dn, 'Nothing packed yet.');
+  $('cTodo').textContent = todo.length;
+  $('cDone').textContent = dn.length;
+
+  if (assigning) {
+    const inp = document.querySelector('li[data-id="' + assigning + '"] .pick input');
+    if (inp) { inp.value = pickVal; if (pickFocused) inp.focus(); }
+  }
+}
+
+function setSync(t) { $('sync').textContent = t; }
+function showToast(msg, withUndo) {
+  $('toastMsg').textContent = msg;
+  $('undo').hidden = !withUndo;
+  $('toast').classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { $('toast').classList.remove('show'); lastDeleted = null; }, withUndo ? 6000 : 3500);
+}
+
+async function load(first) {
+  if (busy || (document.hidden && !first)) return;
+  try {
+    const [d, t] = await Promise.all([api('/items'), me ? api('/ticks?person=' + encodeURIComponent(me)) : Promise.resolve({ ids: [] })]);
+    if (busy) return;
+    items = d.items;
+    myTicks = new Set(t.ids);
+    loaded = true;
+    setSync('Live · updates every few seconds');
+    render();
+  } catch (e) {
+    loaded = true;
+    setSync(e.message.includes('DATABASE_URL') ? 'Database not connected yet. See README.' : 'Can’t reach the list. Retrying…');
+    render();
+  }
+}
+
+async function mutate(fn, rollback) {
+  busy++;
+  try { await fn(); }
+  catch (e) { if (rollback) rollback(); showToast(e.message, false); }
+  finally { busy--; }
+}
+
+function update(id, patch) {
+  const it = items.find(x => x.id === id); if (!it) return;
+  const before = { ...it };
+  Object.assign(it, patch); render();
+  mutate(async () => {
+    const d = await api('/items?id=' + id, { method: 'PATCH', body: JSON.stringify(patch) });
+    Object.assign(it, d.item); render();
+  }, () => { Object.assign(it, before); render(); });
+}
+
+function toggle(it) {
+  if (shared(it)) return update(it.id, { done: !it.done });
+  if (!me) { pendingTick = it.id; openModal(); return; }
+  const now = !myTicks.has(it.id);
+  now ? myTicks.add(it.id) : myTicks.delete(it.id); render();
+  mutate(() => api('/ticks', { method: 'POST', body: JSON.stringify({ person: me, itemId: it.id, done: now }) }),
+    () => { now ? myTicks.delete(it.id) : myTicks.add(it.id); render(); });
+}
+
+function remove(it) {
+  const idx = items.findIndex(x => x.id === it.id);
+  items = items.filter(x => x.id !== it.id); render();
+  lastDeleted = { ...it };
+  showToast('Deleted “' + (it.name || 'item') + '”', true);
+  mutate(() => api('/items?id=' + it.id, { method: 'DELETE' }),
+    () => { items.splice(idx, 0, it); render(); lastDeleted = null; });
+}
+
+$('undo').onclick = () => {
+  const it = lastDeleted; if (!it) return;
+  lastDeleted = null; $('toast').classList.remove('show');
+  mutate(async () => {
+    const d = await api('/items?restore=1', { method: 'POST', body: JSON.stringify({ name: it.name, who: it.who, done: it.done, position: it.position }) });
+    items.push(d.item); items.sort((a, b) => a.position - b.position || a.id - b.id); render();
+  });
+};
+
+$('addForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('what').value.trim(); if (!name) { $('what').focus(); return; }
+  const who = $('who').value.trim();
+  $('what').value = ''; $('who').value = ''; $('what').focus();
+  mutate(async () => {
+    const d = await api('/items', { method: 'POST', body: JSON.stringify({ name, who }) });
+    items.push(d.item); render();
+  });
+};
+
+function openModal() {
+  const o = $('mOpts'); o.replaceChildren();
+  for (const p of people()) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = p;
+    c.setAttribute('aria-pressed', p === me);
+    c.onclick = () => setMe(p);
+    o.append(c);
+  }
+  $('mName').value = '';
+  $('modal').classList.add('open');
+}
+function closeModal() { $('modal').classList.remove('open'); pendingTick = null; }
+async function setMe(name) {
+  me = name;
+  try { localStorage.setItem('packlist-me', me); } catch (e) {}
+  const tickAfter = pendingTick;
+  closeModal();
+  await load(true);
+  if (tickAfter) { const it = items.find(x => x.id === tickAfter); if (it && !myTicks.has(it.id)) toggle(it); }
+}
+$('meBtn').onclick = openModal;
+$('mForm').onsubmit = e => { e.preventDefault(); const v = $('mName').value.trim(); if (v) setMe(v); else $('mName').focus(); };
+$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal').classList.contains('open')) closeModal(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+render();
+load(true);
+setInterval(load, POLL_MS);
+}
+</script>
+</body>
+</html>

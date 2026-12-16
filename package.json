@@ -1,0 +1,13 @@
+{
+  "name": "south-packlist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared packing checklist for the South trip. Static page + Vercel functions + Postgres.",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0"
+  }
+}
